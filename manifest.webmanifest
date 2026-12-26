@@ -1,0 +1,16 @@
+{
+  "name": "Лови, Барбос!",
+  "short_name": "Барбос",
+  "description": "Пёс Барбос ловит косточки, которые сталкивают коты. Цель — 1000 очков.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0f2f36",
+  "theme_color": "#0f2f36",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
