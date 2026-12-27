@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Лови, Шустрик!</title>
-<meta name="claude:search" content="Аркадная игра-ловилка: четыре весёлых кота сталкивают печеньки с полок по доскам-жёлобам, а енот Шустрик ловит их корзиной с клетчатой салфеткой; цель — набрать 1000 очков. Особые предметы (золотая печенька, сердечко), енотик-помощник, смена времени суток каждые 200 очков, победный танец на 1000 очках, новогоднее оформление, наряды для енота, таблица рекордов с именами и статистика.">
+<meta name="claude:search" content="Аркадная игра-ловилка: четыре весёлых кота сталкивают печеньки с полок по доскам-жёлобам, а енот Шустрик ловит их корзиной с клетчатой салфеткой; цель — набрать 1000 очков. Особые предметы (золотая печенька, сердечко), смена времени суток каждые 200 очков, победный танец на 1000 очках, новогоднее оформление, наряды для енота, таблица рекордов с именами и статистика.">
 <meta name="theme-color" content="#0f2f36">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -62,10 +62,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #k0,#k1{left:18px}#k2,#k3{right:18px}
 #k0,#k2{top:calc(46% - 33px)}#k1,#k3{top:calc(77% - 33px)}
 #k1 svg{transform:rotate(-90deg)}#k2 svg{transform:rotate(90deg)}#k3 svg{transform:rotate(180deg)}
-.pup{position:absolute;left:50%;top:28%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#14262c;border-radius:14px;padding:5px 12px 7px;font:700 13px/1.25 Nunito;display:none;overflow:hidden;pointer-events:none;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.pup b{font-weight:900;color:#e4483a}
-.pup.show{display:block}
-.pup i{position:absolute;left:0;bottom:0;height:4px;background:var(--coral)}
 .toast{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);background:rgba(16,40,46,.92);color:#fff;font:800 16px Nunito;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;width:max-content;max-width:94%;text-align:center;line-height:1.25}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* окна */
@@ -193,7 +189,6 @@ body.land .ov{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(saf
    </div>
    <div class="pill"><b id="score">0</b><b class="mult" id="mult">×2</b><i class="sep"></i><svg class="cup"><use href="#cup"/></svg><span>Рекорд</span><b id="best">0</b><span class="prog"><i id="bar"></i></span></div>
    <button class="rb" id="bP" type="button" aria-label="Пауза"></button>
-   <div class="pup" id="pup"><b>Енотик рядом:</b> спасёт печеньку<i id="pupBar"></i></div>
    <div class="toast" id="toast" role="status"></div>
   </div>
   <div class="pads">
@@ -250,7 +245,7 @@ body.land .ov{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(saf
  <div class="rule">
   <h2>Как играть</h2>
   <p>Четыре кота сталкивают печеньки по доскам-жёлобам. Подставьте корзину енота Шустрика под ту доску, с которой печенька вот-вот сорвётся.</p>
-  <p>Цель — 1000 очков. Чем больше очков, тем быстрее и чаще летят печеньки. Каждые 200 очков за окном меняется время суток: утро, день, закат, вечер, ночь. На 1000 очках Шустрик танцует победный танец.</p>
+  <p>Цель — 1000 очков. Чем больше очков, тем быстрее и чаще летят печеньки. Каждые 200 очков в комнате меняется время суток: утро, день, закат, вечер, ночь. На 1000 очках Шустрик танцует победный танец.</p>
  </div>
  <div class="rule">
   <h2>Особые предметы</h2>
@@ -262,9 +257,9 @@ body.land .ov{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(saf
   <p>Четыре круглые кнопки-стрелки — четыре жёлоба. Можно касаться нужной четверти поля. На клавиатуре: <kbd>Q</kbd> <kbd>A</kbd> <kbd>P</kbd> <kbd>L</kbd> или стрелки, <kbd>Пробел</kbd> — пауза.</p>
  </div>
  <div class="rule">
-  <h2>Сердечки и енотик</h2>
+  <h2>Сердечки и наряды</h2>
   <p>Упавшую печеньку утаскивает мышь — минус сердечко. Без трёх сердечек игра заканчивается. На 200, 500 и 800 очках все сердечки возвращаются.</p>
-  <p>Пока в окне выглядывает енотик-малыш, он сам поймает одну упавшую печеньку. За рекорды открываются наряды для Шустрика.</p>
+  <p>За рекорды открываются наряды для Шустрика: бандана, очки, кепка и корона.</p>
  </div>
 </section>
 
@@ -272,19 +267,19 @@ body.land .ov{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(saf
 {
 const $=id=>document.getElementById(id);
 const H=560,GOAL=1000,MILES=[200,500,800];
-const PHN=['','За окном день.','Закат.','Вечер — зажглись лампы.','Ночь — за окном звёзды.'];
+const PHN=['','Наступил день.','Закат.','Вечер — зажглись лампы.','Наступила ночь.'];
 const MON=new Date().getMonth(),SEASON=MON===11||MON===0;
 let W=960,X0=0,PHASE=0;
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage'),pcv=$('prev'),pctx=pcv.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 let dpr=1,sc=1,ox=0,oy=0,bg=null,bgOld=null,bgT0=0;
-// время суток: небо окна, холмы, солнце/луна, лучи, оттенок комнаты [r,g,b,a,лампы]
+// время суток: лучи и оттенок комнаты [r,g,b,a,лампы]
 const PH=[
- {sky:['#a6d8f2','#ffe2c8'],hills:['#9bd68f','#83c97f'],sun:[438,112,13,'#fff2bf'],cl:'#ffffff',rays:.1,tint:[255,200,150,0,0]},
- {sky:['#5db6ef','#d6f0ff'],hills:['#8fd38a','#78c477'],sun:[522,56,11,'#fff7b0'],cl:'#ffffff',rays:.11,tint:[255,255,255,0,0]},
- {sky:['#ff8f6b','#ffd28a'],hills:['#c98f6e','#b37c64'],sun:[488,118,17,'#fff0a0'],cl:'#ffd0c0',rays:.08,tint:[255,130,60,.13,0]},
- {sky:['#3f356f','#c46c8a'],hills:['#57577a','#4a4a6b'],moon:[524,62,9],stars:8,cl:'#b8a6d0',rays:0,tint:[70,40,130,.3,1]},
- {sky:['#0c1636','#283a6c'],hills:['#26384f','#1f3045'],moon:[456,60,11],stars:22,cl:'#5d6d93',rays:0,tint:[10,20,60,.52,1]}];
+ {rays:.1,tint:[255,190,140,.12,0]},
+ {rays:.12,tint:[255,255,255,0,0]},
+ {rays:.08,tint:[255,130,60,.13,0]},
+ {rays:0,tint:[70,40,130,.3,1]},
+ {rays:0,tint:[10,20,60,.52,1]}];
 
 /* ---------- помощники рисования ---------- */
 const PI=Math.PI;
@@ -352,20 +347,12 @@ function tree(g,x,y){
  g.restore();
 }
 function drawBg(g){
- const p=PH[PHASE],night=PHASE>=3;
+ const p=PH[PHASE];
  g.fillStyle='#95d4cf';g.fillRect(0,-400,W,400);
  g.fillStyle=lin(g,0,0,0,486,'#95d4cf','#69b4b1');g.fillRect(0,0,W,486);
  for(let x=X0%64-64;x<W;x+=64){g.fillStyle='rgba(20,80,80,.12)';g.fillRect(x,-400,2,886);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x+2,-400,2,886)}
  if(p.rays){g.fillStyle=`rgba(255,250,222,${p.rays})`;for(const[x,w]of[[-80,90],[60,46],[170,110],[330,40]]){g.beginPath();g.moveTo(x-164,-200);g.lineTo(x+w-164,-200);g.lineTo(x+w+460,H);g.lineTo(x+460,H);g.closePath();g.fill()}}
- const gc=night?'170,190,255':PHASE===2?'255,210,170':'255,252,225',ga=night?.16:.32;
- const rg=g.createRadialGradient(X0+480,90,10,X0+480,90,330);rg.addColorStop(0,`rgba(${gc},${ga})`);rg.addColorStop(1,`rgba(${gc},0)`);g.fillStyle=rg;g.fillRect(0,0,W,486);
  g.save();g.translate(X0,0);
- g.save();rr(g,416,36,128,98,4);g.clip();
- g.fillStyle=lin(g,0,36,0,134,p.sky[0],p.sky[1]);g.fillRect(416,36,128,98);
- if(p.stars){g.fillStyle='#fff';for(let i=0;i<p.stars;i++){g.globalAlpha=.45+.25*(i%3);circ(g,420+((i*53)%122),40+((i*37)%62),i%4?1:1.6);g.fill()}g.globalAlpha=1}
- if(p.sun){const[sx,sy,r,c]=p.sun,sg=g.createRadialGradient(sx,sy,r*.5,sx,sy,r*3.2);sg.addColorStop(0,c);sg.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=sg;circ(g,sx,sy,r*3.2);g.fill();g.fillStyle=c;circ(g,sx,sy,r);g.fill()}
- if(p.moon){const[mx,my,r]=p.moon;g.fillStyle='rgba(255,250,220,.18)';circ(g,mx,my,r*2.4);g.fill();g.fillStyle='#fff6d6';circ(g,mx,my,r);g.fill();g.fillStyle=p.sky[0];circ(g,mx+r*.45,my-r*.3,r*.85);g.fill()}
- g.restore();
  plaque(g,206,72,84,62,'cookie');plaque(g,670,72,84,62,'paw');
  for(const y of[160,340]){shelf(g,18,y,150);shelf(g,960-168,y,150)}
  for(const r of RAMP){board(g,r[0],r[1],r[2],r[3]);board(g,960-r[0],r[1],960-r[2],r[3])}
@@ -381,73 +368,6 @@ function drawBg(g){
  ell(g,X0+480,533,190,24);g.fillStyle='#d8443a';g.fill();
  ell(g,X0+480,531,168,17);g.strokeStyle='rgba(255,232,205,.7)';g.lineWidth=3;g.setLineDash([11,8]);g.stroke();g.setLineDash([]);
  if(X0>=95){plant(g,X0-52,556,1);if(SEASON)tree(g,W-X0+52,556);else plant(g,W-X0+52,556,-1)}
-}
-/* ---------- окно ---------- */
-function windowIn(g,T){
- const p=PH[PHASE];
- g.save();rr(g,416,36,128,98,4);g.clip();
- g.globalAlpha=PHASE>=3?.55:1;g.fillStyle=p.cl;
- for(const[cx,cy,s,v]of[[0,62,1,7],[90,86,.8,5],[170,52,.7,9]]){const x=376+((cx+T*v)%220);ell(g,x,cy,18*s,9*s);g.fill();ell(g,x+14*s,cy-6*s,13*s,10*s);g.fill();ell(g,x-14*s,cy+2*s,11*s,7*s);g.fill()}
- g.globalAlpha=1;
- const hc=SEASON?(PHASE>=3?['#a9b8cf','#97a8c2']:['#f4f9ff','#e2ecf7']):p.hills;
- g.fillStyle=hc[0];ell(g,450,150,70,28);g.fill();g.fillStyle=hc[1];ell(g,530,156,70,30);g.fill();
- g.restore();
-}
-function snow(g,T){
- g.save();rr(g,416,36,128,98,4);g.clip();g.fillStyle='rgba(255,255,255,.92)';
- for(let i=0;i<26;i++){const sp=12+(i%5)*5,y=30+((T*sp+i*31)%112),x=416+((i*41)%128)+Math.sin(T*1.5+i)*5;circ(g,x,y,1.2+(i%3)*.6);g.fill()}
- g.restore();
-}
-function windowFg(g,T){
- g.lineWidth=12;g.strokeStyle='#fff7e8';rr(g,410,30,140,110,8);g.stroke();
- g.fillStyle='#fff7e8';g.fillRect(416,60,128,6);
- g.fillStyle='rgba(0,50,50,.15)';rr(g,402,148,156,8,4);g.fill();
- g.fillStyle='#fff7e8';rr(g,398,136,164,13,5);g.fill();
- if(SEASON){g.fillStyle='#ffffff';rr(g,400,131,160,8,4);g.fill();for(const[a,r]of[[414,6],[446,5],[500,7],[546,5]]){ell(g,a,132,r*1.6,r*.8);g.fill()}}
- for(const px of[428,532]){
-  g.fillStyle='#4aa35e';ell(g,px-7,112,7,4,-.5);g.fill();ell(g,px+7,112,7,4,.5);g.fill();
-  g.fillStyle='#ff9fc0';for(const[a,b]of[[-6,104],[0,99],[6,104],[-3,108],[4,109]]){circ(g,px+a,b,4.5);g.fill()}
-  g.fillStyle='#ffd8e6';circ(g,px,99,1.6);g.fill();
-  g.fillStyle=lin(g,0,116,0,136,'#e1874a','#b75a28');g.beginPath();g.moveTo(px-12,116);g.lineTo(px+12,116);g.lineTo(px+9,136);g.lineTo(px-9,136);g.closePath();g.fill();
- }
- g.strokeStyle='#3d8f50';g.lineWidth=2;g.beginPath();g.moveTo(420,118);g.quadraticCurveTo(404,150,412,196);g.stroke();
- g.fillStyle='#4fae63';for(let i=0;i<7;i++){const t=i/6,x=420-14*t+Math.sin(t*6)*5,y=124+70*t;ell(g,x+(i%2?6:-6),y,6,4,i%2?.6:-.6);g.fill()}
- for(const s of[-1,1]){
-  const w=RM.matches?0:Math.sin(T*1.1+s*1.7)*3.5;
-  g.save();g.translate(480,0);g.scale(s,1);
-  g.fillStyle=lin(g,-100,0,-50,0,'#ffa262','#e3713a');
-  g.beginPath();g.moveTo(-100,22);g.lineTo(-56,22);g.quadraticCurveTo(-62,70,-82,98);g.quadraticCurveTo(-70+w,128,-80+w,156);g.lineTo(-102+w,156);g.quadraticCurveTo(-94+w,128,-92,98);g.quadraticCurveTo(-100,60,-100,22);g.closePath();g.fill();
-  g.strokeStyle='rgba(170,60,20,.35)';g.lineWidth=2;g.beginPath();g.moveTo(-86,28);g.quadraticCurveTo(-86,70,-88,96);g.moveTo(-88,104);g.quadraticCurveTo(-86+w,130,-92+w,152);g.stroke();
-  g.fillStyle='#c7532a';rr(g,-96,94,18,8,4);g.fill();
-  g.restore();
- }
- g.strokeStyle='#9b6230';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(374,22);g.lineTo(586,22);g.stroke();
- g.fillStyle='#9b6230';circ(g,372,22,6);g.fill();circ(g,588,22,6);g.fill();
-}
-// енотик в окне
-function kit(g,k,T){
- if(k<=0)return;
- const{c,c2,d,l,m}=RC;
- g.save();rr(g,416,36,128,98,4);g.clip();g.translate(0,(1-k)*86);
- for(const s of[-1,1]){g.fillStyle=d;ell(g,480+s*20,87,10,11,s*.35);g.fill();g.fillStyle='#d8b4b8';ell(g,480+s*20,89,5,6,s*.35);g.fill()}
- const hp=new Path2D('M480 82C497 82 509 91 510 105Q515 113 522 117Q512 120 510 123Q503 138 480 138Q457 138 450 123Q448 120 438 117Q445 113 450 105C451 91 463 82 480 82Z');
- g.fillStyle=lin(g,0,84,0,138,c2,c);g.fill(hp);
- g.save();g.clip(hp);g.fillStyle=l;ell(g,480,130,36,15);g.fill();g.fillStyle=l;ell(g,469,95,7,3.5,.15);g.fill();ell(g,491,95,7,3.5,-.15);g.fill();
- g.fillStyle=d;g.beginPath();g.moveTo(476,82);g.lineTo(484,82);g.lineTo(482,101);g.lineTo(478,101);g.closePath();g.fill();g.restore();
- g.strokeStyle='rgba(30,35,45,.4)';g.lineWidth=1.2;g.stroke(hp);
- g.fillStyle=m;ell(g,468.5,107.5,11,7,.28);g.fill();ell(g,491.5,107.5,11,7,-.28);g.fill();
- for(const x of[469,491]){g.fillStyle='#fff';ell(g,x,107,4.4,4.8);g.fill();g.fillStyle='#2b2019';circ(g,x-.6,106.5,3.1);g.fill();g.fillStyle='#fff';circ(g,x-1.6,105.2,1.2);g.fill()}
- g.fillStyle=l;ell(g,480,121,10,7.5);g.fill();
- g.fillStyle=m;ell(g,480,116.6,3.8,2.7);g.fill();
- g.strokeStyle=m;g.lineWidth=1.5;g.beginPath();g.moveTo(480,119);g.lineTo(480,122.5);g.moveTo(475,122);g.quadraticCurveTo(477.5,125,480,122.5);g.quadraticCurveTo(482.5,125,485,122);g.stroke();
- g.fillStyle='#ff8fa0';ell(g,480,126.5,2.8,2.6+Math.sin(T*8)*.8);g.fill();
- g.restore();
-}
-function kitPaws(g,k){
- if(k<.6)return;
- g.globalAlpha=(k-.6)/.4;g.fillStyle=RC.d;
- for(const x of[463,497]){ell(g,x,138,9,6);g.fill();for(const a of[-6,-2,2,6]){circ(g,x+a,133.5,2.6);g.fill()}}
- g.globalAlpha=1;
 }
 /* ---------- свет: оттенок комнаты, бра, гирлянда ---------- */
 function tintOver(g,t){
@@ -605,7 +525,7 @@ const R=(()=>{
   p.moveTo(ex-s*er*1.05,ey+er*.6);p.quadraticCurveTo(ex-s*er*.7,ey-er*1.3,ex+s*er*.25,ey-er*1.15);p.quadraticCurveTo(ex+s*er*1.1,ey-er*.6,ex+s*er*1.05,ey+er*.7);p.closePath();
   return{s,ex,ey,er,p}});
  const scarf=new Path2D();scarf.moveTo(bw*.25,top+6);scarf.quadraticCurveTo(bw*.55,top+46,bw*.4,top+86);scarf.lineTo(bw*.72,top+80);scarf.quadraticCurveTo(bw*.74,top+40,bw*.6,top+4);scarf.closePath();
- return{hr,bw,bh,top,hy,w,h,tl:92,tw:46,aw:24,head,body,ears,scarf};
+ return{hr,bw,bh,top,hy,w,h,tl:66,tw:27,aw:24,head,body,ears,scarf};
 })();
 // рука: «резиновая» дуга через локоть, кисть — тёмная «перчатка»
 function rarm(g,S,P,w0,w1,col){
@@ -650,12 +570,12 @@ function hero(g,T,now,pv){
  }
  g.save();g.translate(0,-l);
  // хвост в кольцах
- const tA=[bw*.55,-52],tB=[bw+tl*.9,-40],tC=[bw+tl*.6,-52-tl*1.35],wag=Math.sin(T*(happy?12:3.5))*(happy?.2:.06)+(dn?Math.sin(2*PI*bt)*.15:0);
+ const tA=[bw*.6,-40],tB=[bw+tl*.9,-30],tC=[bw+tl*.72,-40-tl*1.05],wag=Math.sin(T*(happy?12:3.5))*(happy?.2:.06)+(dn?Math.sin(2*PI*bt)*.15:0);
  g.save();g.translate(tA[0],tA[1]);g.rotate(-wag);g.translate(-tA[0],-tA[1]);
- const tp=limb(tA,tB,tC,tw,tw*.72);
+ const tp=limb(tA,tB,tC,tw,tw*.62);
  g.fillStyle=lgr(g,0,-40,0,tC[1],C,C2);g.fill(tp);
  g.save();g.clip(tp);g.strokeStyle=Dk;g.lineCap='butt';
- for(const t of[.24,.44,.64,.84]){const[x,y]=qpt(tA,tB,tC,t),[x2,y2]=qpt(tA,tB,tC,t+.01);let dx=x2-x,dy=y2-y;const q=Math.hypot(dx,dy);dx/=q;dy/=q;g.lineWidth=tw*.36;g.beginPath();g.moveTo(x-dy*60,y+dx*60);g.lineTo(x+dy*60,y-dx*60);g.stroke()}
+ for(const t of[.3,.52,.74]){const[x,y]=qpt(tA,tB,tC,t),[x2,y2]=qpt(tA,tB,tC,t+.01);let dx=x2-x,dy=y2-y;const q=Math.hypot(dx,dy);dx/=q;dy/=q;g.lineWidth=tw*.42;g.beginPath();g.moveTo(x-dy*60,y+dx*60);g.lineTo(x+dy*60,y-dx*60);g.stroke()}
  g.fillStyle=Dk;circ(g,tC[0],tC[1],tw*.5);g.fill();g.restore();
  inner(g,tp,'rgba(255,255,255,.25)',8,4,5);inner(g,tp,'rgba(20,25,35,.2)',14,-6,-6);g.strokeStyle='rgba(30,35,45,.45)';g.lineWidth=1.8;g.stroke(tp);
  g.restore();
@@ -796,7 +716,6 @@ const sCatch=s=>{const k=Math.min(s,20)*18;tone(620+k,.12,{f2:930+k,v:.09});tone
 const sMove=()=>tone(440,.05,{type:'sine',v:.035,f2:520});
 const sFall=()=>{tone(520,.3,{type:'sine',v:.06,f2:160});tone(150,.25,{type:'square',v:.045,t:.3,f2:60})};
 const sSqueak=()=>{tone(1900,.07,{type:'sine',v:.05,f2:2600});tone(2100,.07,{type:'sine',v:.05,f2:2800,t:.1})};
-const sPup=()=>{tone(880,.08,{type:'sine',v:.05});tone(1320,.12,{type:'sine',v:.05,t:.09})};
 const sMile=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.14,{v:.07,t:i*.09}));
 const sOver=()=>[392,330,262,196].forEach((f,i)=>tone(f,.22,{v:.07,t:i*.18}));
 const sWin=()=>[523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>tone(f,.18,{v:.08,t:i*.12}));
@@ -834,7 +753,7 @@ const SEEN={g:'Золотая печенька — +5 очков!',h:'Серде
 function seen(k){if(SEEN[k]&&!S.seen[k]){S.seen[k]=1;saveS();toast(SEEN[k],2800)}}
 
 /* ---------- игра ---------- */
-const G={mode:'A',state:'menu',score:0,peak:0,miss:0,best:0,startBest:0,dog:0,items:[],drops:[],gt:0,lastArr:0,pending:null,pupUntil:-1,pupNext:12,pupK:0,streak:0,anim:null,winAt:0,danceAt:0,nextNote:0,nextFeint:9,laughUntil:0,pout:[0,0,0,0],push:[-1e4,-1e4,-1e4,-1e4],fs:false,snd:true,mus:true,outfit:'none',saved:0,tut:false,tutN:0,hintC:-2,
+const G={mode:'A',state:'menu',score:0,peak:0,miss:0,best:0,startBest:0,dog:0,items:[],drops:[],gt:0,lastArr:0,pending:null,streak:0,anim:null,winAt:0,danceAt:0,nextNote:0,nextFeint:9,laughUntil:0,pout:[0,0,0,0],push:[-1e4,-1e4,-1e4,-1e4],fs:false,snd:true,mus:true,outfit:'none',saved:0,tut:false,tutN:0,hintC:-2,
  tFrom:PH[0].tint,tTo:PH[0].tint,tT0:0,
  D:{face:1,ft:-1e4,yf:300,yt:300,y0:0,b0:-1e4,happy:0,pop:0}};
 const travel=()=>G.mode==='B'?Math.max(.95,1.9-G.score*.0013):Math.max(1.05,2.5-G.score*.0017);
@@ -865,12 +784,12 @@ function setPhase(p,now,fade){
 }
 function start(m){
  au();sClick();const now=performance.now();
- Object.assign(G,{mode:m,state:'play',score:0,peak:0,miss:0,startBest:G.best,items:[],drops:[],gt:0,lastArr:.6,pending:null,pupUntil:-1,pupNext:10+Math.random()*10,streak:0,anim:null,nextFeint:8+Math.random()*5,laughUntil:0,pout:[0,0,0,0],saved:0,tut:!S.tut,tutN:0,hintC:-2});
+ Object.assign(G,{mode:m,state:'play',score:0,peak:0,miss:0,startBest:G.best,items:[],drops:[],gt:0,lastArr:.6,pending:null,streak:0,anim:null,nextFeint:8+Math.random()*5,laughUntil:0,pout:[0,0,0,0],saved:0,tut:!S.tut,tutN:0,hintC:-2});
  S.games++;saveS();P.length=0;setPhase(0,now,PHASE!==0);showOv(null);$('nameRow').hidden=true;
  if(G.tut)toast('Жми кнопку той доски, по которой катится печенька',3500);else toast(m==='B'?'Быстрая игра!':'Поехали!');
  hud();
 }
-function toMenu(){G.state='menu';G.items=[];G.drops=[];G.anim=null;G.pupUntil=-1;setPhase(0,performance.now(),true);showOv('ovMenu');hud()}
+function toMenu(){G.state='menu';G.items=[];G.drops=[];G.anim=null;setPhase(0,performance.now(),true);showOv('ovMenu');hud()}
 function pause(v){
  if(G.state==='play'&&v!==false){G.state='pause';$('pInfo').textContent=`${G.score} очков · до победы ${GOAL-G.score}`;showOv('ovPause')}
  else if(G.state==='pause'&&v!==true){G.state='play';showOv(null)}
@@ -913,7 +832,6 @@ function catchIt(it,now){
 function missIt(it,now){
  const k=it.k||'b',[x,y,a]=rampPt(it.c,1),vx=(it.c>1?1:-1)*70;
  if(k==='h'){G.drops.push({k,x,y,a,vx,vy:-60,l:0});return false}
- if(G.gt<G.pupUntil){G.drops.push({k,x,y,a,save:1,l:0});G.pupUntil=G.gt+.9;toast('Енотик поймал печеньку!');sPup();return false}
  G.miss+=1;G.streak=0;G.laughUntil=now+1700;
  floatTxt('хи-хи',94,205,'#ffffff',20);floatTxt('хи-хи',866,205,'#ffffff',20);
  for(const o of G.items){const[px,py]=rampPt(o.c,Math.min(1,(G.gt-o.t0)/o.d));burst(px,py,6,['#ffffff','#fff0c0'],120,0,[3,6],[.3,.5])}
@@ -956,11 +874,10 @@ function kind(){
  if(G.miss>0&&r<(a+=.04))return'h';
  return'b';
 }
-/* упавшие сердечки и спасённые енотиком печеньки */
+/* упавшие сердечки */
 function dropUpd(dt){
  for(let i=G.drops.length-1;i>=0;i--){
   const d=G.drops[i];d.l+=dt;
-  if(d.save){if(d.l>=.7){burst(480,104,10,['#ffd04a','#ffffff'],160,200,[2,4],[.3,.6]);G.drops.splice(i,1)}continue}
   d.vy+=1500*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.a+=d.vx*.012*dt*6;
   if(d.y>=498&&d.vy>0){d.y=498;d.vy*=-.3;d.vx*=.5}
   if(d.l>1.4)G.drops.splice(i,1);
@@ -968,8 +885,7 @@ function dropUpd(dt){
 }
 function drawDrops(g){
  for(const d of G.drops){
-  let x=d.x,y=d.y,s=1,a=d.a;
-  if(d.save){const u=Math.min(1,d.l/.7);x=d.x+(480-d.x)*u;y=d.y+(104-d.y)*u-Math.sin(PI*u)*90;s=1-.5*u;a=d.a+u*8}
+  const{x,y,a}=d,s=1;
   g.globalAlpha=d.l>1?Math.max(0,1-(d.l-1)/.4):1;drawThing(g,d.k,x,y,a,s);g.globalAlpha=1;
  }
 }
@@ -992,7 +908,6 @@ function update(dt,now){
    if(gt>=it.t0+it.d){G.items.splice(i,1);i--;if(G.dog===it.c){catchIt(it,now);if(G.state!=='play')break}else if(missIt(it,now))break}
   }
   if(G.state==='play'){
-   if(gt>=G.pupNext&&gt>=G.pupUntil){G.pupUntil=gt+6+Math.random()*3;G.pupNext=G.pupUntil+14+Math.random()*12;sPup()}
    if(G.score>=20&&gt>=G.nextFeint){G.nextFeint=gt+7+Math.random()*7;const c=Math.floor(Math.random()*4);if(!G.items.some(o=>o.c===c&&gt-o.t0<.5)&&!(G.pending&&G.pending.t0-gt<.5)){G.push[c]=now;floatTxt('хи!',CX(c)+(c>1?-72:72),CY(c)-96,'#ffffff',22)}}
   }
  }
@@ -1005,10 +920,6 @@ function update(dt,now){
  if(G.state==='win'&&now>=G.nextNote&&now-G.danceAt<6000){G.nextNote=now+230;note()}
  if(G.state!=='pause')dropUpd(dt);
  hintUpd();
- const vis=(G.state==='play'||G.state==='pause'||G.state==='miss')&&G.gt<G.pupUntil;
- G.pupK=Math.max(0,Math.min(1,G.pupK+(vis?1:-1)*dt*(G.state==='pause'?0:4)));
- $('pup').classList.toggle('show',vis);
- if(vis)$('pupBar').style.width=Math.max(0,(G.pupUntil-G.gt)/9*100)+'%';
  updP(dt);
 }
 function drawMiss(g,now,T,front){
@@ -1039,7 +950,6 @@ function draw(now){
  if(bgOld&&fu<1){ctx.drawImage(bgOld,sx*sc*dpr,sy*sc*dpr);ctx.globalAlpha=fu;ctx.drawImage(bg,sx*sc*dpr,sy*sc*dpr);ctx.globalAlpha=1}
  else{bgOld=null;if(bg)ctx.drawImage(bg,sx*sc*dpr,sy*sc*dpr)}
  ctx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(ox+(sx+X0)*sc),dpr*(oy+sy*sc));
- windowIn(ctx,T);kit(ctx,G.pupK,T);if(SEASON)snow(ctx,T);windowFg(ctx,T);kitPaws(ctx,G.pupK);
  const laugh=now<G.laughUntil;
  CATS.forEach((C,i)=>{const e=now-G.push[i],p=e<320?Math.sin(PI*e/320):0;cat(ctx,CX(i),CY(i),i>1?-1:1,C,T,p,i*1.7,laugh?'laugh':now<G.pout[i]?'pout':null)});
  const cyc=T%9,busy=A&&A.c>1;if(!busy&&cyc<1.8)mousePeek(ctx,916,Math.min(1,Math.sin(PI*cyc/1.8)*1.6));
